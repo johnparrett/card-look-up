@@ -3,85 +3,297 @@
   max-width: 980px;
   margin: 0 auto;
   box-sizing: border-box;
+  padding: 20px;
+  min-height: 100vh;
 }
 
-.clear-button {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  padding: 6px 10px;
+.reset-button,
+.clear-button,
+.dataset-button {
+  padding: 8px 12px;
+  margin: 0;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
 .reset-button {
-  position: absolute;
-  top: 16px;
-  right: 120px;
-  padding: 6px 10px;
   background: #c62828;
   color: #fff;
   border: none;
+}
+
+.reset-button:hover {
+  background: #b71c1c;
+}
+
+.clear-button:hover,
+.dataset-button:hover {
+  background-color: #e8e8e8;
 }
 
 .input-row {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.input-row button {
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.input-row button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.input-row button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
 }
 
 .table-wrapper {
   overflow-x: auto;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  /* keep the table contained inside the viewport */
-  max-height: calc(100vh - 220px);
-  border: 1px solid #eee;
+  max-height: calc(100vh - 320px);
+  border: 1px solid #ddd;
   background: #fff;
+  border-radius: 4px;
+  margin: 16px 0;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
+  min-width: 100%;
+}
+
+th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 th, td {
   padding: 10px;
   text-align: left;
+  border: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #f5f5f5;
+}
+
+.actions-cell {
+  white-space: nowrap;
 }
 
 .actions-cell button {
-  margin-left: 6px;
+  padding: 6px 8px;
+  margin: 2px;
+  font-size: 13px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.actions-cell button:hover {
+  background-color: #e8e8e8;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+button {
+  transition: background-color 0.2s;
+}
+
+/* Tablet adjustments */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 16px;
+  }
+
+  h2 {
+    font-size: 20px;
+    margin: 0 0 8px 0;
+  }
+
+  p {
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .input-row input {
+    min-width: 150px;
+  }
+
+  .input-row button {
+    padding: 8px 12px;
+  }
+
+  .actions-cell button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+
+  .table-wrapper {
+    max-height: calc(100vh - 340px);
+  }
 }
 
 /* Mobile adjustments */
 @media (max-width: 600px) {
-  .clear-button {
-    position: static;
-    float: right;
-    margin-bottom: 8px;
+  .app-container {
+    padding: 12px;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin: 0 0 4px 0;
+  }
+
+  p {
+    font-size: 12px;
+  }
+
+  .reset-button,
+  .clear-button,
+  .dataset-button {
+    display: inline-block;
+    padding: 6px 10px;
+    margin: 0;
+    font-size: 12px;
   }
 
   .input-row {
     flex-direction: column;
-    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 12px;
   }
 
   .input-row input {
-    width: 100% !important;
+    width: 100%;
+    min-width: unset;
     box-sizing: border-box;
   }
 
   .input-row button {
     width: 100%;
-    margin-left: 0 !important;
+    padding: 10px;
+  }
+
+  .table-wrapper {
+    max-height: calc(100vh - 360px);
+    border-radius: 2px;
+  }
+
+  table {
+    min-width: 500px;
   }
 
   th, td {
-    padding: 8px;
-    font-size: 14px;
+    padding: 6px;
+    font-size: 12px;
   }
 
-  /* ensure table can be scrolled horizontally rather than squeezing */
-  .table-wrapper table {
-    min-width: 640px;
+  .actions-cell {
+    min-width: 90px;
+  }
+
+  .actions-cell button {
+    display: block;
+    width: 100%;
+    padding: 6px 4px;
+    margin: 3px 0;
+    font-size: 11px;
+  }
+
+  /* Stack 6-column table into a card-like view on very small screens */
+  @media (max-width: 400px) {
+    table {
+      min-width: 100%;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    td {
+      display: block;
+      text-align: left;
+      padding: 8px;
+      border: none;
+      border-bottom: 1px solid #eee;
+    }
+
+    td:last-child {
+      border-bottom: none;
+    }
+
+    td:before {
+      content: attr(data-label);
+      font-weight: bold;
+      display: block;
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 4px;
+    }
   }
 }

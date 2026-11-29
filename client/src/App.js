@@ -226,24 +226,29 @@ export default function App() {
   }, [rows, savedDatasets]);
 
   return (
-    <div className="app-container" style={{ padding: 20, fontFamily: 'sans-serif', position: 'relative' }}>
+    <div className="app-container" style={{ fontFamily: 'sans-serif' }}>
       {tableMode == null ? (
         <div style={{ textAlign: 'center', paddingTop: 40 }}>
           <h2>Choose table format</h2>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 16, flexWrap: 'wrap' }}>
             <button onClick={() => { setTableMode('new'); setRows([]); setCurrentDatasetName(''); }}>6-column (include rating)</button>
             <button onClick={() => { setTableMode('old'); setRows([]); setCurrentDatasetName(''); }}>4-column (compact)</button>
           </div>
         </div>
       ) : (
         <>
-          <button className="reset-button" onClick={confirmReset}>Reset</button>
-          <button className="clear-button" onClick={clearAll}>Clear list</button>
-          <button style={{ marginLeft: 8, padding: '8px 12px' }} onClick={() => setShowDatasetManager(true)}>Save/Load Datasets</button>
-          {currentDatasetName && <span style={{ marginLeft: 12, fontWeight: 'bold', color: '#2196F3' }}>Dataset: {currentDatasetName}</span>}
-
-          <h2>Card Look-Up</h2>
-          <p>To search card, enter: "Year Brand cardName cardNumber Agency Rating"</p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 16, gap: 8 }}>
+            <div>
+              <h2 style={{ margin: '0 0 8px 0' }}>Card Look-Up</h2>
+              <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>To search card, enter: "Year Brand cardName cardNumber Agency Rating"</p>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+              <button className="reset-button" onClick={confirmReset}>Reset</button>
+              <button className="clear-button" onClick={clearAll}>Clear list</button>
+              <button className="dataset-button" onClick={() => setShowDatasetManager(true)}>Save/Load Datasets</button>
+              {currentDatasetName && <span style={{ padding: '8px 12px', fontWeight: 'bold', color: '#2196F3', background: '#f0f8ff', borderRadius: '4px', whiteSpace: 'nowrap' }}>Dataset: {currentDatasetName}</span>}
+            </div>
+          </div>
 
           <div className="input-row" style={{ marginBottom: 8 }}>
             <div style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
