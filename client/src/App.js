@@ -549,6 +549,7 @@ export default function App() {
                       ) : (
                         <>
                           <button onClick={() => { setEditingIndex(i); setEditingValue(r.card || ''); }}>Edit</button>
+                          <button onClick={() => { setRows(prev => [...prev.slice(0, i + 1), {...r}, ...prev.slice(i + 1)]); }} style={{ marginLeft: 6 }}>Duplicate</button>
                           <button onClick={() => { setRows(prev => prev.filter((_, idx) => idx !== i)); }} style={{ marginLeft: 6 }}>Delete</button>
                         </>
                       )}
