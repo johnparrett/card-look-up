@@ -292,6 +292,7 @@ export default function App() {
                     <th>Card</th>
                     <th>eBay Sold Price</th>
                     <th>Search Links</th>
+                    <th>Comments</th>
                     <th>Actions</th>
                   </tr>
                 )}
@@ -479,6 +480,38 @@ export default function App() {
                           )}
                         </td>
                         <td>{(r.urls && r.urls.ebayLink) ? (<a href={r.urls.ebayLink} target="_blank" rel="noreferrer">eBay sold</a>) : ''}</td>
+                        <td 
+                          onClick={() => { setEditingComment({index: i}); setCommentInput(r.comments || ''); }}
+                          style={{ cursor: 'pointer', backgroundColor: editingComment?.index === i ? '#e8f5e9' : 'transparent' }}
+                        >
+                          {editingComment?.index === i ? (
+                            <input 
+                              autoFocus
+                              type="text" 
+                              value={commentInput} 
+                              onChange={e => setCommentInput(e.target.value)}
+                              onBlur={() => {
+                                setRows(prev => prev.map((row, idx) => idx === i ? {...row, comments: commentInput} : row));
+                                setEditingComment(null);
+                                setCommentInput('');
+                              }}
+                              onKeyDown={e => {
+                                if (e.key === 'Enter') {
+                                  setRows(prev => prev.map((row, idx) => idx === i ? {...row, comments: commentInput} : row));
+                                  setEditingComment(null);
+                                  setCommentInput('');
+                                } else if (e.key === 'Escape') {
+                                  setEditingComment(null);
+                                  setCommentInput('');
+                                }
+                              }}
+                              style={{ width: '100%', padding: '4px' }}
+                              placeholder="Add comments"
+                            />
+                          ) : (
+                            r.comments || ''
+                          )}
+                        </td>
                       </>
                     )}
                     <td className="actions-cell">
@@ -527,6 +560,8 @@ export default function App() {
                     ) : (
                       <>
                         <td>{formatPrice(calculateTotal(rows, 'ebay'))}</td>
+                        <td></td>
+                        <td></td>
                       </>
                     )}
                     <td></td>
