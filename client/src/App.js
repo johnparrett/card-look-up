@@ -327,6 +327,7 @@ export default function App() {
                     <th>Rating price</th>
                     <th>Rating link</th>
                     <th>Comments</th>
+                    <th>Images</th>
                     <th>Actions</th>
                   </tr>
                 ) : (
@@ -335,6 +336,7 @@ export default function App() {
                     <th>eBay Sold Price</th>
                     <th>Search Links</th>
                     <th>Comments</th>
+                    <th>Images</th>
                     <th>Actions</th>
                   </tr>
                 )}
@@ -586,44 +588,44 @@ export default function App() {
                           <button onClick={() => { setRows(prev => prev.filter((_, idx) => idx !== i)); }} style={{ marginLeft: 6 }}>Delete</button>
                         </>
                       )}
-                      <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #ddd' }}>
-                        <div style={{ marginBottom: 8 }}>
-                          <strong>Images ({(r.images?.length || 0)}/3)</strong>
-                        </div>
-                        {r.images && r.images.length > 0 && (
-                          <div style={{ display: 'flex', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-                            {r.images.map((img, imgIdx) => (
-                              <div key={imgIdx} style={{ position: 'relative', display: 'inline-block' }}>
-                                <img src={img} alt={`card-${i}-${imgIdx}`} style={{ width: 60, height: 60, objectFit: 'cover', borderRadius: 4 }} />
-                                <button 
-                                  onClick={() => removeImage(i, imgIdx)} 
-                                  style={{ position: 'absolute', top: -8, right: -8, background: '#f44336', color: 'white', border: 'none', borderRadius: '50%', width: 24, height: 24, cursor: 'pointer', fontSize: 14 }}
-                                >
-                                  ×
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                        {(!r.images || r.images.length < 3) && (
-                          <>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              capture="environment"
-                              onChange={e => handleImageUpload(e, i)}
-                              style={{ display: 'none' }}
-                              id={`image-input-${i}`}
-                            />
-                            <button 
-                              onClick={() => document.getElementById(`image-input-${i}`)?.click()}
-                              style={{ padding: '4px 8px', fontSize: 12 }}
-                            >
-                              Add Image
-                            </button>
-                          </>
-                        )}
+                    </td>
+                    <td style={{ verticalAlign: 'top' }}>
+                      <div style={{ marginBottom: 8 }}>
+                        <strong style={{ fontSize: 12 }}>({(r.images?.length || 0)}/3)</strong>
                       </div>
+                      {r.images && r.images.length > 0 && (
+                        <div style={{ display: 'flex', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+                          {r.images.map((img, imgIdx) => (
+                            <div key={imgIdx} style={{ position: 'relative', display: 'inline-block' }}>
+                              <img src={img} alt={`card-${i}-${imgIdx}`} style={{ width: 50, height: 50, objectFit: 'cover', borderRadius: 4 }} />
+                              <button 
+                                onClick={() => removeImage(i, imgIdx)} 
+                                style={{ position: 'absolute', top: -8, right: -8, background: '#f44336', color: 'white', border: 'none', borderRadius: '50%', width: 20, height: 20, cursor: 'pointer', fontSize: 12 }}
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {(!r.images || r.images.length < 3) && (
+                        <>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            capture="environment"
+                            onChange={e => handleImageUpload(e, i)}
+                            style={{ display: 'none' }}
+                            id={`image-input-${i}`}
+                          />
+                          <button 
+                            onClick={() => document.getElementById(`image-input-${i}`)?.click()}
+                            style={{ padding: '4px 6px', fontSize: 11 }}
+                          >
+                            Add Image
+                          </button>
+                        </>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -637,10 +639,12 @@ export default function App() {
                         <td>{formatPrice(calculateTotal(rows, 'rating'))}</td>
                         <td></td>
                         <td></td>
+                        <td></td>
                       </>
                     ) : (
                       <>
                         <td>{formatPrice(calculateTotal(rows, 'ebay'))}</td>
+                        <td></td>
                         <td></td>
                         <td></td>
                       </>
