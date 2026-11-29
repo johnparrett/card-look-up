@@ -59,6 +59,7 @@ export default function App() {
   const [commentInput, setCommentInput] = useState('');
   const [showDatasetManager, setShowDatasetManager] = useState(false);
   const [newDatasetName, setNewDatasetName] = useState('');
+  const [showImageUpload, setShowImageUpload] = useState(null); // {index} to show image upload for a row
 
   function clearAll() {
     if (typeof window !== 'undefined' && !window.confirm('Clear all entries? This cannot be undone.')) return;
@@ -128,7 +129,8 @@ export default function App() {
       urls,
       ratingPrice: '',
       ratingLink: '',
-      comments: ''
+      comments: '',
+      images: []
     };
 
     setRows(prev => [...prev, baseRow]);
@@ -150,7 +152,8 @@ export default function App() {
           urls: data.urls || urls,
           ratingPrice: '',
           ratingLink: '',
-          comments: ''
+          comments: '',
+          images: []
         };
         setRows(prev => [...prev.slice(0, -1), updated]);
         // Auto-open eBay link in 4-column mode
@@ -170,6 +173,36 @@ export default function App() {
     }
 
     setLoading(false);
+  }
+
+  function handleImageUpload(e, rowIndex) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const base64 = event.target?.result;
+      setRows(prev => prev.map((row, idx) => {
+        if (idx === rowIndex) {
+          const images = row.images || [];
+          if (images.length < 3) {
+            return { ...row, images: [...images, base64] };
+          }
+        }
+        return row;
+      }));
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function removeImage(rowIndex, imageIndex) {
+    setRows(prev => prev.map((row, idx) => {
+      if (idx === rowIndex) {
+        return { ...row, images: row.images?.filter((_, i) => i !== imageIndex) || [] };
+      }
+      return row;
+    }));
   }
 
   function exportCSV() {
@@ -553,6 +586,44 @@ export default function App() {
                           <button onClick={() => { setRows(prev => prev.filter((_, idx) => idx !== i)); }} style={{ marginLeft: 6 }}>Delete</button>
                         </>
                       )}
+                      <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #ddd' }}>
+                        <div style={{ marginBottom: 8 }}>
+                          <strong>Images ({(r.images?.length || 0)}/3)</strong>
+                        </div>
+                        {r.images && r.images.length > 0 && (
+                          <div style={{ display: 'flex', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+                            {r.images.map((img, imgIdx) => (
+                              <div key={imgIdx} style={{ position: 'relative', display: 'inline-block' }}>
+                                <img src={img} alt={`card-${i}-${imgIdx}`} style={{ width: 60, height: 60, objectFit: 'cover', borderRadius: 4 }} />
+                                <button 
+                                  onClick={() => removeImage(i, imgIdx)} 
+                                  style={{ position: 'absolute', top: -8, right: -8, background: '#f44336', color: 'white', border: 'none', borderRadius: '50%', width: 24, height: 24, cursor: 'pointer', fontSize: 14 }}
+                                >
+                                  ×
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        {(!r.images || r.images.length < 3) && (
+                          <>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              capture="environment"
+                              onChange={e => handleImageUpload(e, i)}
+                              style={{ display: 'none' }}
+                              id={`image-input-${i}`}
+                            />
+                            <button 
+                              onClick={() => document.getElementById(`image-input-${i}`)?.click()}
+                              style={{ padding: '4px 8px', fontSize: 12 }}
+                            >
+                              Add Image
+                            </button>
+                          </>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
