@@ -194,15 +194,15 @@ export default function App() {
       a.remove();
       URL.revokeObjectURL(url);
     } else {
-      const headers = ['Card', 'eBay Sold Price', 'Search Links'];
+      const headers = ['Card', 'eBay Sold Price', 'Search Links', 'Comments'];
       const lines = [headers.join(',')].concat(rows.map(r => {
         const link = (r.urls && r.urls.ebayLink) ? r.urls.ebayLink : '';
-        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(link)].join(',');
+        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(link), csvSafe(r.comments || '')].join(',');
       }));
       
       // Add total row
       if (rows.length > 0) {
-        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), ''].join(','));
+        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), '', ''].join(','));
       }
       
       const csv = lines.join('\n');
