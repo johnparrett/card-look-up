@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/card-look-up/static/css/main.43fa2c69.css",
-    "main.js": "/card-look-up/static/js/main.4aaf4ab2.js",
+    "main.js": "/card-look-up/static/js/main.12d438b1.js",
     "index.html": "/card-look-up/index.html",
     "main.43fa2c69.css.map": "/card-look-up/static/css/main.43fa2c69.css.map",
-    "main.4aaf4ab2.js.map": "/card-look-up/static/js/main.4aaf4ab2.js.map"
+    "main.12d438b1.js.map": "/card-look-up/static/js/main.12d438b1.js.map"
   },
   "entrypoints": [
     "static/css/main.43fa2c69.css",
-    "static/js/main.4aaf4ab2.js"
+    "static/js/main.12d438b1.js"
   ]
 }
