@@ -231,8 +231,8 @@ export default function App() {
         <div style={{ textAlign: 'center', paddingTop: 40 }}>
           <h2>Choose table format</h2>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 16, flexWrap: 'wrap' }}>
-            <button onClick={() => { setTableMode('new'); setRows([]); setCurrentDatasetName(''); }}>6-column (include rating)</button>
-            <button onClick={() => { setTableMode('old'); setRows([]); setCurrentDatasetName(''); }}>4-column (compact)</button>
+            <button onClick={() => { setTableMode('new'); setRows([]); setCurrentDatasetName(''); }}>6-column (include ratings agency columns)</button>
+            <button onClick={() => { setTableMode('old'); setRows([]); setCurrentDatasetName(''); }}>4-column</button>
           </div>
         </div>
       ) : (
