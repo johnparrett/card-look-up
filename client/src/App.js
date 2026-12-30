@@ -261,7 +261,6 @@ export default function App() {
           lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateActiveListing(rows, 'rating'))), '', ''].join(','));
         }
         if (rows.some(r => r.listingStatus?.notListed)) {
-          lines.push(['TOTAL (Not Listed)', csvSafe(formatPrice(calculateNotListed(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateNotListed(rows, 'rating'))), '', ''].join(','));
           lines.push(['COUNT (Not Listed)', countNotListed(rows), '', '', '', '', ''].join(','));
         }
       }
@@ -291,7 +290,6 @@ export default function App() {
           lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', csvSafe('')].join(','));
         }
         if (rows.some(r => r.listingStatus?.notListed)) {
-          lines.push(['TOTAL (Not Listed)', csvSafe(formatPrice(calculateNotListed(rows, 'ebay'))), '', csvSafe('')].join(','));
           lines.push(['COUNT (Not Listed)', countNotListed(rows), '', csvSafe('')].join(','));
         }
       }
@@ -734,29 +732,6 @@ export default function App() {
                         ) : (
                           <>
                             <td>{formatPrice(calculateActiveListing(rows, 'ebay'))}</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </>
-                        )}
-                        <td></td>
-                      </tr>
-                    )}
-                    {rows.some(r => r.listingStatus?.notListed) && (
-                      <tr style={{ fontWeight: 'bold', backgroundColor: '#f8d7da' }}>
-                        <td>TOTAL (Not Listed)</td>
-                        {tableMode === 'new' ? (
-                          <>
-                            <td>{formatPrice(calculateNotListed(rows, 'ebay'))}</td>
-                            <td></td>
-                            <td>{formatPrice(calculateNotListed(rows, 'rating'))}</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </>
-                        ) : (
-                          <>
-                            <td>{formatPrice(calculateNotListed(rows, 'ebay'))}</td>
                             <td></td>
                             <td></td>
                             <td></td>
