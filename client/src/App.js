@@ -351,9 +351,42 @@ export default function App() {
               <tbody>
                 {rows.map((r, i) => (
                   <tr key={i}>
-                    <td>
+                    <td
+                      onClick={() => { setEditingIndex(i); setEditingValue(r.card || ''); }}
+                      style={{ cursor: 'pointer', backgroundColor: editingIndex === i ? '#e8f5e9' : 'transparent' }}
+                    >
                       {editingIndex === i ? (
-                        <input value={editingValue} onChange={e => setEditingValue(e.target.value)} style={{ width: '100%' }} />
+                        <input 
+                          autoFocus
+                          value={editingValue} 
+                          onChange={e => setEditingValue(e.target.value)} 
+                          onBlur={() => {
+                            const newCard = editingValue.trim();
+                            if (newCard && newCard !== r.card) {
+                              const parsed = parseCardString(newCard);
+                              const urls = generateSearchLinks(parsed);
+                              setRows(prev => prev.map((row, idx) => idx === i ? {...row, card: newCard, urls} : row));
+                            }
+                            setEditingIndex(null);
+                            setEditingValue('');
+                          }}
+                          onKeyDown={e => {
+                            if (e.key === 'Enter') {
+                              const newCard = editingValue.trim();
+                              if (newCard && newCard !== r.card) {
+                                const parsed = parseCardString(newCard);
+                                const urls = generateSearchLinks(parsed);
+                                setRows(prev => prev.map((row, idx) => idx === i ? {...row, card: newCard, urls} : row));
+                              }
+                              setEditingIndex(null);
+                              setEditingValue('');
+                            } else if (e.key === 'Escape') {
+                              setEditingIndex(null);
+                              setEditingValue('');
+                            }
+                          }}
+                          style={{ width: '100%', padding: '4px' }}
+                        />
                       ) : (
                         r.card
                       )}
@@ -608,30 +641,11 @@ export default function App() {
                     <td className="actions-cell">
                       {editingIndex === i ? (
                         <>
-                          <button onClick={() => {
-                            const newCard = editingValue.trim();
-                            if (!newCard) return;
-                            const parsed = parseCardString(newCard);
-                            const urls = generateSearchLinks(parsed);
-                            const updatedRow = {
-                              ...r,
-                              card: newCard,
-                              urls,
-                              ebayPrice: r.ebayPrice || '',
-                              ratingPrice: r.ratingPrice || '',
-                              ratingLink: r.ratingLink || '',
-                              comments: r.comments || ''
-                            };
-                            setRows(prev => prev.map((row, idx) => idx === i ? updatedRow : row));
-                            setEditingIndex(null);
-                            setEditingValue('');
-                          }}>Save</button>
-                          <button onClick={() => { setEditingIndex(null); setEditingValue(''); }} style={{ marginLeft: 6 }}>Cancel</button>
+                          <button onClick={() => { setEditingIndex(null); setEditingValue(''); }}>Cancel</button>
                         </>
                       ) : (
                         <>
-                          <button onClick={() => { setEditingIndex(i); setEditingValue(r.card || ''); }}>Edit</button>
-                          <button onClick={() => { setRows(prev => [...prev.slice(0, i + 1), {...r}, ...prev.slice(i + 1)]); }} style={{ marginLeft: 6 }}>Duplicate</button>
+                          <button onClick={() => { setRows(prev => [...prev.slice(0, i + 1), {...r}, ...prev.slice(i + 1)]); }}>Duplicate</button>
                           <button onClick={() => { setRows(prev => prev.filter((_, idx) => idx !== i)); }} style={{ marginLeft: 6 }}>Delete</button>
                         </>
                       )}
