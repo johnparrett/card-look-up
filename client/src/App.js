@@ -289,7 +289,9 @@ export default function App() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 16, gap: 8 }}>
             <div>
               <h2 style={{ margin: '0 0 8px 0' }}>Card Look-Up</h2>
-              <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>To search card, enter: "Year Brand cardName cardNumber Agency Rating"</p>
+              <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>
+                To search card, enter: "{tableMode === 'new' ? 'Year Brand cardName cardNumber Agency Rating' : 'cardName Brand cardNumber'}"
+              </p>
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
               <button className="reset-button" onClick={confirmReset}>Reset</button>
