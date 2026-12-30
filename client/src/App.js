@@ -28,6 +28,22 @@ function calculateTotal(rows, priceType) {
   }, 0);
 }
 
+function calculateTotalExcludingActive(rows, priceType) {
+  return rows.reduce((sum, row) => {
+    if (row.listingStatus?.active) return sum;
+    const price = priceType === 'ebay' ? row.ebayPrice : row.ratingPrice;
+    return sum + parsePrice(price);
+  }, 0);
+}
+
+function calculateActiveListing(rows, priceType) {
+  return rows.reduce((sum, row) => {
+    if (!row.listingStatus?.active) return sum;
+    const price = priceType === 'ebay' ? row.ebayPrice : row.ratingPrice;
+    return sum + parsePrice(price);
+  }, 0);
+}
+
 export default function App() {
   const [tableMode, setTableMode] = useState(() => {
     try {
@@ -226,9 +242,12 @@ export default function App() {
         return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(listingStatus), csvSafe(ebayLink), csvSafe(r.ratingPrice || ''), csvSafe(r.ratingLink || ''), csvSafe(r.comments || '')].join(',');
       }));
       
-      // Add total row
+      // Add total rows
       if (rows.length > 0) {
-        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateTotal(rows, 'rating'))), '', ''].join(','));
+        lines.push(['TOTAL (Sold)', csvSafe(formatPrice(calculateTotalExcludingActive(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateTotalExcludingActive(rows, 'rating'))), '', ''].join(','));
+        if (rows.some(r => r.listingStatus?.active)) {
+          lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateActiveListing(rows, 'rating'))), '', ''].join(','));
+        }
       }
       
       const csv = lines.join('\n');
@@ -249,9 +268,12 @@ export default function App() {
         return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(listingStatus), csvSafe(link), csvSafe(r.comments || '')].join(',');
       }));
       
-      // Add total row
+      // Add total rows
       if (rows.length > 0) {
-        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), '', csvSafe('')].join(','));
+        lines.push(['TOTAL (Sold)', csvSafe(formatPrice(calculateTotalExcludingActive(rows, 'ebay'))), '', csvSafe('')].join(','));
+        if (rows.some(r => r.listingStatus?.active)) {
+          lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', csvSafe('')].join(','));
+        }
       }
       
       const csv = lines.join('\n');
@@ -655,27 +677,52 @@ export default function App() {
                   </tr>
                 ))}
                 {rows.length > 0 && (
-                  <tr style={{ fontWeight: 'bold', backgroundColor: '#f5f5f5' }}>
-                    <td>TOTAL</td>
-                    {tableMode === 'new' ? (
-                      <>
-                        <td>{formatPrice(calculateTotal(rows, 'ebay'))}</td>
+                  <>
+                    <tr style={{ fontWeight: 'bold', backgroundColor: '#f5f5f5' }}>
+                      <td>TOTAL (Sold)</td>
+                      {tableMode === 'new' ? (
+                        <>
+                          <td>{formatPrice(calculateTotalExcludingActive(rows, 'ebay'))}</td>
+                          <td></td>
+                          <td>{formatPrice(calculateTotalExcludingActive(rows, 'rating'))}</td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                        </>
+                      ) : (
+                        <>
+                          <td>{formatPrice(calculateTotalExcludingActive(rows, 'ebay'))}</td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                        </>
+                      )}
+                      <td></td>
+                    </tr>
+                    {rows.some(r => r.listingStatus?.active) && (
+                      <tr style={{ fontWeight: 'bold', backgroundColor: '#fff3cd' }}>
+                        <td>TOTAL (Active Listings)</td>
+                        {tableMode === 'new' ? (
+                          <>
+                            <td>{formatPrice(calculateActiveListing(rows, 'ebay'))}</td>
+                            <td></td>
+                            <td>{formatPrice(calculateActiveListing(rows, 'rating'))}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </>
+                        ) : (
+                          <>
+                            <td>{formatPrice(calculateActiveListing(rows, 'ebay'))}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </>
+                        )}
                         <td></td>
-                        <td>{formatPrice(calculateTotal(rows, 'rating'))}</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                      </>
-                    ) : (
-                      <>
-                        <td>{formatPrice(calculateTotal(rows, 'ebay'))}</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                      </>
+                      </tr>
                     )}
-                    <td></td>
-                  </tr>
+                  </>
                 )}
               </tbody>
             </table>
