@@ -67,6 +67,12 @@ export default function App() {
     }
   }, [rows]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('cardRows', JSON.stringify(rows));
+    } catch (e) {}
+  }, [rows]);
+
   function clearAll() {
     if (typeof window !== 'undefined' && !window.confirm('Clear all entries? This cannot be undone.')) return;
     setRows([]);
