@@ -238,7 +238,7 @@ export default function App() {
 
 
   function exportCSV() {
-    if (tableMode === 'new') {
+    if (tableMode === 'rating') {
       const headers = [
         'Year Brand playerName [description] cardNumber — Agency Rating',
         'eBay price',
@@ -320,8 +320,8 @@ export default function App() {
         <div style={{ textAlign: 'center', paddingTop: 40 }}>
           <h2>Choose table format</h2>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 16, flexWrap: 'wrap' }}>
-            <button onClick={() => { setTableMode('new'); setRows([]); setCurrentDatasetName(''); }}>Table with eBay and ratings agency columns</button>
-            <button onClick={() => { setTableMode('old'); setRows([]); setCurrentDatasetName(''); }}>Table with eBay columns only</button>
+            <button onClick={() => { setTableMode('rating'); setRows([]); setCurrentDatasetName(''); }}>Table with eBay and ratings agency columns</button>
+            <button onClick={() => { setTableMode('ebay'); setRows([]); setCurrentDatasetName(''); }}>Table with eBay columns only</button>
           </div>
         </div>
       ) : (
@@ -330,7 +330,7 @@ export default function App() {
             <div>
               <h2 style={{ margin: '0 0 8px 0' }}>Card Look-Up</h2>
               <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>
-                To search card, enter: "{tableMode === 'new' ? 'Year Brand cardName cardNumber Agency Rating' : 'cardName Brand cardNumber'}"
+                To search card, enter: "{tableMode === 'rating' ? 'Year Brand cardName cardNumber Agency Rating' : 'cardName Brand cardNumber'}"
               </p>
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
@@ -360,7 +360,7 @@ export default function App() {
               inputMode="text"
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter' && !loading) handleLookup(); }}
-              placeholder={tableMode === 'new' ? 'e.g. 1998 Topps Ken Griffey Jr. #34 — PSA 6' : 'e.g. Ken Griffey Jr. Topps Heritage #34'}
+              placeholder={tableMode === 'rating' ? 'e.g. 1998 Topps Ken Griffey Jr. #34 — PSA 6' : 'e.g. Ken Griffey Jr. Topps Heritage #34'}
             />
             <button onClick={handleLookup} disabled={loading} style={{ marginLeft: 8 }}>Lookup</button>
           </div>
@@ -368,7 +368,7 @@ export default function App() {
           <div className="table-wrapper" ref={tableContainerRef}>
             <table border="1" cellPadding="6" style={{ borderCollapse: 'collapse', width: '100%' }}>
               <thead>
-                {tableMode === 'new' ? (
+                {tableMode === 'rating' ? (
                   <tr>
                     <th>Card</th>
                     <th>eBay price</th>
@@ -433,7 +433,7 @@ export default function App() {
                         r.card
                       )}
                     </td>
-                    {tableMode === 'new' ? (
+                    {tableMode === 'rating' ? (
                       <>
                         <td 
                           onClick={() => { if (!r.listingStatus?.notListed) { setEditingPrice({index: i, type: 'ebay'}); setPriceInput(r.ebayPrice || ''); } }}
@@ -698,7 +698,7 @@ export default function App() {
                   <>
                     <tr style={{ fontWeight: 'bold', backgroundColor: '#f5f5f5' }}>
                       <td>TOTAL (Sold)</td>
-                      {tableMode === 'new' ? (
+                      {tableMode === 'rating' ? (
                         <>
                           <td>{formatPrice(calculateTotalExcludingActive(rows, 'ebay'))}</td>
                           <td></td>
@@ -720,7 +720,7 @@ export default function App() {
                     {rows.some(r => r.listingStatus?.active) && (
                       <tr style={{ fontWeight: 'bold', backgroundColor: '#fff3cd' }}>
                         <td>TOTAL (Active Listings)</td>
-                        {tableMode === 'new' ? (
+                        {tableMode === 'rating' ? (
                           <>
                             <td>{formatPrice(calculateActiveListing(rows, 'ebay'))}</td>
                             <td></td>
@@ -743,7 +743,7 @@ export default function App() {
                     {rows.some(r => r.listingStatus?.notListed) && (
                       <tr style={{ fontWeight: 'bold', backgroundColor: '#e9ecef' }}>
                         <td>Not Listed</td>
-                        {tableMode === 'new' ? (
+                        {tableMode === 'rating' ? (
                           <>
                             <td>{countNotListed(rows)}</td>
                             <td></td>
