@@ -189,8 +189,8 @@ export default function App() {
           comments: ''
         };
         setRows(prev => [...prev.slice(0, -1), updated]);
-        // Auto-open eBay link in 4-column mode
-        if (tableMode === 'old' && updated.urls?.ebayLink) {
+        // Auto-open eBay link in both modes
+        if (updated.urls?.ebayLink) {
           window.open(updated.urls.ebayLink, '_blank');
         }
         setLoading(false);
@@ -200,8 +200,8 @@ export default function App() {
       // ignore
     }
 
-    // Auto-open eBay link in 4-column mode (for initial URLs if no API data)
-    if (tableMode === 'old' && urls?.ebayLink) {
+    // Auto-open eBay link in both modes (for initial URLs if no API data)
+    if (urls?.ebayLink) {
       window.open(urls.ebayLink, '_blank');
     }
 
