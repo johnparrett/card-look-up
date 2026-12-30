@@ -222,7 +222,7 @@ export default function App() {
       ];
       const lines = [headers.join(',')].concat(rows.map(r => {
         const ebayLink = (r.urls && r.urls.ebayLink) ? r.urls.ebayLink : '';
-        const listingStatus = r.listingStatus?.active ? 'Active listing' : (r.listingStatus?.notListed ? 'Not listed' : '');
+        const listingStatus = r.listingStatus?.active ? 'Active listing' : (r.listingStatus?.notListed ? 'Not listed' : 'Sold');
         return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(listingStatus), csvSafe(ebayLink), csvSafe(r.ratingPrice || ''), csvSafe(r.ratingLink || ''), csvSafe(r.comments || '')].join(',');
       }));
       
@@ -245,7 +245,7 @@ export default function App() {
       const headers = ['Card', 'eBay Sold Price', 'Listing Status', 'Search Links', 'Comments'];
       const lines = [headers.join(',')].concat(rows.map(r => {
         const link = (r.urls && r.urls.ebayLink) ? r.urls.ebayLink : '';
-        const listingStatus = r.listingStatus?.active ? 'Active listing' : (r.listingStatus?.notListed ? 'Not listed' : '');
+        const listingStatus = r.listingStatus?.active ? 'Active listing' : (r.listingStatus?.notListed ? 'Not listed' : 'Sold');
         return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(listingStatus), csvSafe(link), csvSafe(r.comments || '')].join(',');
       }));
       
@@ -570,7 +570,7 @@ export default function App() {
                             </label>
                           </div>
                         </td>
-                        <td>{(r.urls && r.urls.ebayLink) ? (<a href={r.urls.ebayLink} target="_blank" rel="noreferrer">eBay sold</a>) : ''}</td>
+                        <td>{(r.urls && r.urls.ebayLink) ? (<a href={r.urls.ebayLink} target="_blank" rel="noreferrer">eBay link</a>) : ''}</td>
                         <td 
                           onClick={() => { setEditingComment({index: i}); setCommentInput(r.comments || ''); }}
                           style={{ cursor: 'pointer', backgroundColor: editingComment?.index === i ? '#e8f5e9' : 'transparent' }}
