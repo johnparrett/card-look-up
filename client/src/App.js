@@ -261,7 +261,7 @@ export default function App() {
           lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateActiveListing(rows, 'rating'))), '', ''].join(','));
         }
         if (rows.some(r => r.listingStatus?.notListed)) {
-          lines.push(['COUNT (Not Listed)', countNotListed(rows), '', '', '', '', ''].join(','));
+          lines.push(['Not Listed', countNotListed(rows), '', '', '', '', ''].join(','));
         }
       }
       
@@ -290,7 +290,7 @@ export default function App() {
           lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', csvSafe('')].join(','));
         }
         if (rows.some(r => r.listingStatus?.notListed)) {
-          lines.push(['COUNT (Not Listed)', countNotListed(rows), '', csvSafe('')].join(','));
+          lines.push(['Not Listed', countNotListed(rows), '', csvSafe('')].join(','));
         }
       }
       
@@ -360,7 +360,7 @@ export default function App() {
               inputMode="text"
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter' && !loading) handleLookup(); }}
-              placeholder={'e.g. 1998 Topps Ken Griffey Jr. #34 — PSA 6'}
+              placeholder={tableMode === 'new' ? 'e.g. 1998 Topps Ken Griffey Jr. #34 — PSA 6' : 'e.g. Ken Griffey Jr. Topps Heritage #34'}
             />
             <button onClick={handleLookup} disabled={loading} style={{ marginLeft: 8 }}>Lookup</button>
           </div>
@@ -742,7 +742,7 @@ export default function App() {
                     )}
                     {rows.some(r => r.listingStatus?.notListed) && (
                       <tr style={{ fontWeight: 'bold', backgroundColor: '#e9ecef' }}>
-                        <td>COUNT (Not Listed)</td>
+                        <td>Not Listed</td>
                         {tableMode === 'new' ? (
                           <>
                             <td>{countNotListed(rows)}</td>
