@@ -475,7 +475,7 @@ export default function App() {
                               <input 
                                 type="checkbox"
                                 checked={r.listingStatus?.active || false}
-                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, active: e.target.checked}} : row))}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, active: e.target.checked, notListed: e.target.checked ? false : row.listingStatus?.notListed}} : row))}
                               />
                               Active listing
                             </label>
@@ -483,7 +483,7 @@ export default function App() {
                               <input 
                                 type="checkbox"
                                 checked={r.listingStatus?.notListed || false}
-                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, notListed: e.target.checked}} : row))}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, notListed: e.target.checked, active: e.target.checked ? false : row.listingStatus?.active}} : row))}
                               />
                               Not listed
                             </label>
@@ -631,7 +631,7 @@ export default function App() {
                               <input 
                                 type="checkbox"
                                 checked={r.listingStatus?.active || false}
-                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, active: e.target.checked}} : row))}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, active: e.target.checked, notListed: e.target.checked ? false : row.listingStatus?.notListed}} : row))}
                               />
                               Active listing
                             </label>
@@ -639,7 +639,7 @@ export default function App() {
                               <input 
                                 type="checkbox"
                                 checked={r.listingStatus?.notListed || false}
-                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, notListed: e.target.checked}} : row))}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, notListed: e.target.checked, active: e.target.checked ? false : row.listingStatus?.active}} : row))}
                               />
                               Not listed
                             </label>
