@@ -214,8 +214,7 @@ export default function App() {
       const headers = [
         'Year Brand playerName [description] cardNumber — Agency Rating',
         'eBay price',
-        'Active listing',
-        'Not listed',
+        'Listing Status',
         'eBay link',
         'Rating price',
         'Rating link',
@@ -223,12 +222,13 @@ export default function App() {
       ];
       const lines = [headers.join(',')].concat(rows.map(r => {
         const ebayLink = (r.urls && r.urls.ebayLink) ? r.urls.ebayLink : '';
-        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), r.listingStatus?.active ? 'Yes' : 'No', r.listingStatus?.notListed ? 'Yes' : 'No', csvSafe(ebayLink), csvSafe(r.ratingPrice || ''), csvSafe(r.ratingLink || ''), csvSafe(r.comments || '')].join(',');
+        const listingStatus = r.listingStatus?.active ? 'Active listing' : (r.listingStatus?.notListed ? 'Not listed' : '');
+        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(listingStatus), csvSafe(ebayLink), csvSafe(r.ratingPrice || ''), csvSafe(r.ratingLink || ''), csvSafe(r.comments || '')].join(',');
       }));
       
       // Add total row
       if (rows.length > 0) {
-        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), '', '', '', csvSafe(formatPrice(calculateTotal(rows, 'rating'))), '', ''].join(','));
+        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateTotal(rows, 'rating'))), '', ''].join(','));
       }
       
       const csv = lines.join('\n');
@@ -242,10 +242,11 @@ export default function App() {
       a.remove();
       URL.revokeObjectURL(url);
     } else {
-      const headers = ['Card', 'eBay Sold Price', 'Active listing', 'Not listed', 'Search Links', 'Comments'];
+      const headers = ['Card', 'eBay Sold Price', 'Listing Status', 'Search Links', 'Comments'];
       const lines = [headers.join(',')].concat(rows.map(r => {
         const link = (r.urls && r.urls.ebayLink) ? r.urls.ebayLink : '';
-        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), r.listingStatus?.active ? 'Yes' : 'No', r.listingStatus?.notListed ? 'Yes' : 'No', csvSafe(link), csvSafe(r.comments || '')].join(',');
+        const listingStatus = r.listingStatus?.active ? 'Active listing' : (r.listingStatus?.notListed ? 'Not listed' : '');
+        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(listingStatus), csvSafe(link), csvSafe(r.comments || '')].join(',');
       }));
       
       // Add total row
