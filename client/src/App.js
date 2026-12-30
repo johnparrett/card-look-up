@@ -159,6 +159,7 @@ export default function App() {
     const baseRow = {
       card: query,
       ebayPrice: '',
+      listingStatus: { active: false, notListed: false },
       urls,
       ratingPrice: '',
       ratingLink: '',
@@ -181,6 +182,7 @@ export default function App() {
         const updated = {
           card: query,
           ebayPrice: '',
+          listingStatus: { active: false, notListed: false },
           urls: data.urls || urls,
           ratingPrice: '',
           ratingLink: '',
@@ -212,6 +214,8 @@ export default function App() {
       const headers = [
         'Year Brand playerName [description] cardNumber — Agency Rating',
         'eBay price',
+        'Active listing',
+        'Not listed',
         'eBay link',
         'Rating price',
         'Rating link',
@@ -219,12 +223,12 @@ export default function App() {
       ];
       const lines = [headers.join(',')].concat(rows.map(r => {
         const ebayLink = (r.urls && r.urls.ebayLink) ? r.urls.ebayLink : '';
-        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(ebayLink), csvSafe(r.ratingPrice || ''), csvSafe(r.ratingLink || ''), csvSafe(r.comments || '')].join(',');
+        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), r.listingStatus?.active ? 'Yes' : 'No', r.listingStatus?.notListed ? 'Yes' : 'No', csvSafe(ebayLink), csvSafe(r.ratingPrice || ''), csvSafe(r.ratingLink || ''), csvSafe(r.comments || '')].join(',');
       }));
       
       // Add total row
       if (rows.length > 0) {
-        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), '', csvSafe(formatPrice(calculateTotal(rows, 'rating'))), '', ''].join(','));
+        lines.push(['TOTAL', csvSafe(formatPrice(calculateTotal(rows, 'ebay'))), '', '', '', csvSafe(formatPrice(calculateTotal(rows, 'rating'))), '', ''].join(','));
       }
       
       const csv = lines.join('\n');
@@ -238,10 +242,10 @@ export default function App() {
       a.remove();
       URL.revokeObjectURL(url);
     } else {
-      const headers = ['Card', 'eBay Sold Price', 'Search Links', 'Comments'];
+      const headers = ['Card', 'eBay Sold Price', 'Active listing', 'Not listed', 'Search Links', 'Comments'];
       const lines = [headers.join(',')].concat(rows.map(r => {
         const link = (r.urls && r.urls.ebayLink) ? r.urls.ebayLink : '';
-        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), csvSafe(link), csvSafe(r.comments || '')].join(',');
+        return [csvSafe(r.card), csvSafe(r.ebayPrice || ''), r.listingStatus?.active ? 'Yes' : 'No', r.listingStatus?.notListed ? 'Yes' : 'No', csvSafe(link), csvSafe(r.comments || '')].join(',');
       }));
       
       // Add total row
@@ -275,8 +279,8 @@ export default function App() {
         <div style={{ textAlign: 'center', paddingTop: 40 }}>
           <h2>Choose table format</h2>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 16, flexWrap: 'wrap' }}>
-            <button onClick={() => { setTableMode('new'); setRows([]); setCurrentDatasetName(''); }}>6-column (include ratings agency columns)</button>
-            <button onClick={() => { setTableMode('old'); setRows([]); setCurrentDatasetName(''); }}>4-column</button>
+            <button onClick={() => { setTableMode('new'); setRows([]); setCurrentDatasetName(''); }}>Table with eBay and ratings agency columns</button>
+            <button onClick={() => { setTableMode('old'); setRows([]); setCurrentDatasetName(''); }}>Table with eBay columns only</button>
           </div>
         </div>
       ) : (
@@ -325,6 +329,7 @@ export default function App() {
                   <tr>
                     <th>Card</th>
                     <th>eBay price</th>
+                    <th>Listing Status</th>
                     <th>eBay link</th>
                     <th>Rating price</th>
                     <th>Rating link</th>
@@ -335,6 +340,7 @@ export default function App() {
                   <tr>
                     <th>Card</th>
                     <th>eBay Sold Price</th>
+                    <th>Listing Status</th>
                     <th>Search Links</th>
                     <th>Comments</th>
                     <th>Actions</th>
@@ -386,6 +392,26 @@ export default function App() {
                           ) : (
                             r.ebayPrice || ''
                           )}
+                        </td>
+                        <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', margin: 0 }}>
+                              <input 
+                                type="checkbox"
+                                checked={r.listingStatus?.active || false}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, active: e.target.checked}} : row))}
+                              />
+                              Active listing
+                            </label>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', margin: 0 }}>
+                              <input 
+                                type="checkbox"
+                                checked={r.listingStatus?.notListed || false}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, notListed: e.target.checked}} : row))}
+                              />
+                              Not listed
+                            </label>
+                          </div>
                         </td>
                         <td>{(r.urls && r.urls.ebayLink) ? (<a href={r.urls.ebayLink} target="_blank" rel="noreferrer">eBay link</a>) : ''}</td>
                         <td 
@@ -522,6 +548,26 @@ export default function App() {
                           ) : (
                             r.ebayPrice || ''
                           )}
+                        </td>
+                        <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', margin: 0 }}>
+                              <input 
+                                type="checkbox"
+                                checked={r.listingStatus?.active || false}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, active: e.target.checked}} : row))}
+                              />
+                              Active listing
+                            </label>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', margin: 0 }}>
+                              <input 
+                                type="checkbox"
+                                checked={r.listingStatus?.notListed || false}
+                                onChange={e => setRows(prev => prev.map((row, idx) => idx === i ? {...row, listingStatus: {...row.listingStatus, notListed: e.target.checked}} : row))}
+                              />
+                              Not listed
+                            </label>
+                          </div>
                         </td>
                         <td>{(r.urls && r.urls.ebayLink) ? (<a href={r.urls.ebayLink} target="_blank" rel="noreferrer">eBay sold</a>) : ''}</td>
                         <td 
