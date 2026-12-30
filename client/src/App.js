@@ -438,8 +438,8 @@ export default function App() {
                     {tableMode === 'new' ? (
                       <>
                         <td 
-                          onClick={() => { setEditingPrice({index: i, type: 'ebay'}); setPriceInput(r.ebayPrice || ''); }}
-                          style={{ cursor: 'pointer', backgroundColor: editingPrice?.index === i && editingPrice?.type === 'ebay' ? '#e8f5e9' : 'transparent' }}
+                          onClick={() => { if (!r.listingStatus?.notListed) { setEditingPrice({index: i, type: 'ebay'}); setPriceInput(r.ebayPrice || ''); } }}
+                          style={{ cursor: r.listingStatus?.notListed ? 'not-allowed' : 'pointer', backgroundColor: r.listingStatus?.notListed ? '#f5f5f5' : (editingPrice?.index === i && editingPrice?.type === 'ebay' ? '#e8f5e9' : 'transparent'), opacity: r.listingStatus?.notListed ? 0.6 : 1 }}
                         >
                           {editingPrice?.index === i && editingPrice?.type === 'ebay' ? (
                             <input 
@@ -594,8 +594,8 @@ export default function App() {
                     ) : (
                       <>
                         <td 
-                          onClick={() => { setEditingPrice({index: i, type: 'ebay'}); setPriceInput(r.ebayPrice || ''); }}
-                          style={{ cursor: 'pointer', backgroundColor: editingPrice?.index === i && editingPrice?.type === 'ebay' ? '#e8f5e9' : 'transparent' }}
+                          onClick={() => { if (!r.listingStatus?.notListed) { setEditingPrice({index: i, type: 'ebay'}); setPriceInput(r.ebayPrice || ''); } }}
+                          style={{ cursor: r.listingStatus?.notListed ? 'not-allowed' : 'pointer', backgroundColor: r.listingStatus?.notListed ? '#f5f5f5' : (editingPrice?.index === i && editingPrice?.type === 'ebay' ? '#e8f5e9' : 'transparent'), opacity: r.listingStatus?.notListed ? 0.6 : 1 }}
                         >
                           {editingPrice?.index === i && editingPrice?.type === 'ebay' ? (
                             <input 
