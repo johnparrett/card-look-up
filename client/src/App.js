@@ -52,6 +52,10 @@ function calculateNotListed(rows, priceType) {
   }, 0);
 }
 
+function countNotListed(rows) {
+  return rows.filter(row => row.listingStatus?.notListed).length;
+}
+
 export default function App() {
   const [tableMode, setTableMode] = useState(() => {
     try {
@@ -258,6 +262,7 @@ export default function App() {
         }
         if (rows.some(r => r.listingStatus?.notListed)) {
           lines.push(['TOTAL (Not Listed)', csvSafe(formatPrice(calculateNotListed(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateNotListed(rows, 'rating'))), '', ''].join(','));
+          lines.push(['COUNT (Not Listed)', countNotListed(rows), '', '', '', '', ''].join(','));
         }
       }
       
@@ -287,6 +292,7 @@ export default function App() {
         }
         if (rows.some(r => r.listingStatus?.notListed)) {
           lines.push(['TOTAL (Not Listed)', csvSafe(formatPrice(calculateNotListed(rows, 'ebay'))), '', csvSafe('')].join(','));
+          lines.push(['COUNT (Not Listed)', countNotListed(rows), '', csvSafe('')].join(','));
         }
       }
       
@@ -751,6 +757,29 @@ export default function App() {
                         ) : (
                           <>
                             <td>{formatPrice(calculateNotListed(rows, 'ebay'))}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </>
+                        )}
+                        <td></td>
+                      </tr>
+                    )}
+                    {rows.some(r => r.listingStatus?.notListed) && (
+                      <tr style={{ fontWeight: 'bold', backgroundColor: '#e9ecef' }}>
+                        <td>COUNT (Not Listed)</td>
+                        {tableMode === 'new' ? (
+                          <>
+                            <td>{countNotListed(rows)}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </>
+                        ) : (
+                          <>
+                            <td>{countNotListed(rows)}</td>
                             <td></td>
                             <td></td>
                             <td></td>
