@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { parseCardString, generateSearchLinks } from './utils/parser';
 import './App.css';
 
@@ -59,7 +59,13 @@ export default function App() {
   const [commentInput, setCommentInput] = useState('');
   const [showDatasetManager, setShowDatasetManager] = useState(false);
   const [newDatasetName, setNewDatasetName] = useState('');
-  const [showImageUpload, setShowImageUpload] = useState(null); // {index} to show image upload for a row
+  const tableContainerRef = useRef(null);
+
+  useEffect(() => {
+    if (tableContainerRef.current) {
+      tableContainerRef.current.scrollTop = tableContainerRef.current.scrollHeight;
+    }
+  }, [rows]);
 
   function clearAll() {
     if (typeof window !== 'undefined' && !window.confirm('Clear all entries? This cannot be undone.')) return;
@@ -129,8 +135,7 @@ export default function App() {
       urls,
       ratingPrice: '',
       ratingLink: '',
-      comments: '',
-      images: []
+      comments: ''
     };
 
     setRows(prev => [...prev, baseRow]);
@@ -152,8 +157,7 @@ export default function App() {
           urls: data.urls || urls,
           ratingPrice: '',
           ratingLink: '',
-          comments: '',
-          images: []
+          comments: ''
         };
         setRows(prev => [...prev.slice(0, -1), updated]);
         // Auto-open eBay link in 4-column mode
@@ -175,35 +179,6 @@ export default function App() {
     setLoading(false);
   }
 
-  function handleImageUpload(e, rowIndex) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const base64 = event.target?.result;
-      setRows(prev => prev.map((row, idx) => {
-        if (idx === rowIndex) {
-          const images = row.images || [];
-          if (images.length < 3) {
-            return { ...row, images: [...images, base64] };
-          }
-        }
-        return row;
-      }));
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  }
-
-  function removeImage(rowIndex, imageIndex) {
-    setRows(prev => prev.map((row, idx) => {
-      if (idx === rowIndex) {
-        return { ...row, images: row.images?.filter((_, i) => i !== imageIndex) || [] };
-      }
-      return row;
-    }));
-  }
 
   function exportCSV() {
     if (tableMode === 'new') {
@@ -316,7 +291,7 @@ export default function App() {
             <button onClick={handleLookup} disabled={loading} style={{ marginLeft: 8 }}>Lookup</button>
           </div>
 
-          <div className="table-wrapper">
+          <div className="table-wrapper" ref={tableContainerRef}>
             <table border="1" cellPadding="6" style={{ borderCollapse: 'collapse', width: '100%' }}>
               <thead>
                 {tableMode === 'new' ? (
@@ -327,7 +302,6 @@ export default function App() {
                     <th>Rating price</th>
                     <th>Rating link</th>
                     <th>Comments</th>
-                    <th>Images</th>
                     <th>Actions</th>
                   </tr>
                 ) : (
@@ -336,7 +310,6 @@ export default function App() {
                     <th>eBay Sold Price</th>
                     <th>Search Links</th>
                     <th>Comments</th>
-                    <th>Images</th>
                     <th>Actions</th>
                   </tr>
                 )}
@@ -586,44 +559,6 @@ export default function App() {
                           <button onClick={() => { setEditingIndex(i); setEditingValue(r.card || ''); }}>Edit</button>
                           <button onClick={() => { setRows(prev => [...prev.slice(0, i + 1), {...r}, ...prev.slice(i + 1)]); }} style={{ marginLeft: 6 }}>Duplicate</button>
                           <button onClick={() => { setRows(prev => prev.filter((_, idx) => idx !== i)); }} style={{ marginLeft: 6 }}>Delete</button>
-                        </>
-                      )}
-                    </td>
-                    <td style={{ verticalAlign: 'top' }}>
-                      <div style={{ marginBottom: 8 }}>
-                        <strong style={{ fontSize: 12 }}>({(r.images?.length || 0)}/3)</strong>
-                      </div>
-                      {r.images && r.images.length > 0 && (
-                        <div style={{ display: 'flex', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-                          {r.images.map((img, imgIdx) => (
-                            <div key={imgIdx} style={{ position: 'relative', display: 'inline-block' }}>
-                              <img src={img} alt={`card-${i}-${imgIdx}`} style={{ width: 50, height: 50, objectFit: 'cover', borderRadius: 4 }} />
-                              <button 
-                                onClick={() => removeImage(i, imgIdx)} 
-                                style={{ position: 'absolute', top: -8, right: -8, background: '#f44336', color: 'white', border: 'none', borderRadius: '50%', width: 20, height: 20, cursor: 'pointer', fontSize: 12 }}
-                              >
-                                ×
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      {(!r.images || r.images.length < 3) && (
-                        <>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            capture="environment"
-                            onChange={e => handleImageUpload(e, i)}
-                            style={{ display: 'none' }}
-                            id={`image-input-${i}`}
-                          />
-                          <button 
-                            onClick={() => document.getElementById(`image-input-${i}`)?.click()}
-                            style={{ padding: '4px 6px', fontSize: 11 }}
-                          >
-                            Add Image
-                          </button>
                         </>
                       )}
                     </td>
