@@ -70,7 +70,9 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem('cardRows', JSON.stringify(rows));
-    } catch (e) {}
+    } catch (e) {
+      console.error('Failed to save rows to localStorage:', e);
+    }
   }, [rows]);
 
   function clearAll() {
