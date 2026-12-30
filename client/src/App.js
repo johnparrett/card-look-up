@@ -29,7 +29,14 @@ function calculateTotal(rows, priceType) {
 }
 
 export default function App() {
-  const [tableMode, setTableMode] = useState(null); // 'new' or 'old'
+  const [tableMode, setTableMode] = useState(() => {
+    try {
+      const raw = localStorage.getItem('cardTableMode');
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  });
   const [input, setInput] = useState('');
   const [rows, setRows] = useState(() => {
     try {
@@ -74,6 +81,18 @@ export default function App() {
       console.error('Failed to save rows to localStorage:', e);
     }
   }, [rows]);
+
+  useEffect(() => {
+    try {
+      if (tableMode) {
+        localStorage.setItem('cardTableMode', JSON.stringify(tableMode));
+      } else {
+        localStorage.removeItem('cardTableMode');
+      }
+    } catch (e) {
+      console.error('Failed to save tableMode to localStorage:', e);
+    }
+  }, [tableMode]);
 
   function clearAll() {
     if (typeof window !== 'undefined' && !window.confirm('Clear all entries? This cannot be undone.')) return;
