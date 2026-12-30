@@ -44,6 +44,14 @@ function calculateActiveListing(rows, priceType) {
   }, 0);
 }
 
+function calculateNotListed(rows, priceType) {
+  return rows.reduce((sum, row) => {
+    if (!row.listingStatus?.notListed) return sum;
+    const price = priceType === 'ebay' ? row.ebayPrice : row.ratingPrice;
+    return sum + parsePrice(price);
+  }, 0);
+}
+
 export default function App() {
   const [tableMode, setTableMode] = useState(() => {
     try {
@@ -248,6 +256,9 @@ export default function App() {
         if (rows.some(r => r.listingStatus?.active)) {
           lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateActiveListing(rows, 'rating'))), '', ''].join(','));
         }
+        if (rows.some(r => r.listingStatus?.notListed)) {
+          lines.push(['TOTAL (Not Listed)', csvSafe(formatPrice(calculateNotListed(rows, 'ebay'))), '', '', csvSafe(formatPrice(calculateNotListed(rows, 'rating'))), '', ''].join(','));
+        }
       }
       
       const csv = lines.join('\n');
@@ -273,6 +284,9 @@ export default function App() {
         lines.push(['TOTAL (Sold)', csvSafe(formatPrice(calculateTotalExcludingActive(rows, 'ebay'))), '', csvSafe('')].join(','));
         if (rows.some(r => r.listingStatus?.active)) {
           lines.push(['TOTAL (Active Listings)', csvSafe(formatPrice(calculateActiveListing(rows, 'ebay'))), '', csvSafe('')].join(','));
+        }
+        if (rows.some(r => r.listingStatus?.notListed)) {
+          lines.push(['TOTAL (Not Listed)', csvSafe(formatPrice(calculateNotListed(rows, 'ebay'))), '', csvSafe('')].join(','));
         }
       }
       
@@ -714,6 +728,29 @@ export default function App() {
                         ) : (
                           <>
                             <td>{formatPrice(calculateActiveListing(rows, 'ebay'))}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </>
+                        )}
+                        <td></td>
+                      </tr>
+                    )}
+                    {rows.some(r => r.listingStatus?.notListed) && (
+                      <tr style={{ fontWeight: 'bold', backgroundColor: '#f8d7da' }}>
+                        <td>TOTAL (Not Listed)</td>
+                        {tableMode === 'new' ? (
+                          <>
+                            <td>{formatPrice(calculateNotListed(rows, 'ebay'))}</td>
+                            <td></td>
+                            <td>{formatPrice(calculateNotListed(rows, 'rating'))}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </>
+                        ) : (
+                          <>
+                            <td>{formatPrice(calculateNotListed(rows, 'ebay'))}</td>
                             <td></td>
                             <td></td>
                             <td></td>
